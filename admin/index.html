@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Site editor | Millennium Gaming</title>
+  <link rel="icon" href="../assets/brand-icon.webp" type="image/webp">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell topbar">
+      <a class="brand" href="../"><img src="../assets/brand-icon.webp" alt="" width="38" height="38">Millennium Gaming</a>
+      <a class="button secondary" href="../" target="_blank" rel="noopener">Open public site</a>
+    </div>
+  </header>
+  <main class="shell editor">
+    <div class="editor-top">
+      <div><h1>Site editor</h1><p>Edit the homepage and game library, then publish to GitHub.</p></div>
+      <div class="actions">
+        <button disabled type="button" class="button secondary" id="save">Save draft</button>
+        <a class="button secondary" id="preview" href="../?preview=1" target="_blank" rel="noopener">Preview draft</a>
+        <button disabled type="button" class="button primary" id="open-publish">Publish</button>
+      </div>
+    </div>
+    <p class="editor-status" id="status" role="status">Loading site content…</p>
+    <fieldset id="editor-fields" disabled>
+      <div class="editor-layout">
+        <aside class="editor-sidebar" aria-label="Pages and games">
+          <button class="side-button" id="site-tab" type="button">Site settings</button>
+          <div class="sidebar-heading"><h2>Game library</h2><button id="add-game" class="button secondary" type="button">Add game</button></div>
+          <div id="game-list"></div>
+        </aside>
+        <div class="editor-panel">
+          <section id="settings-panel" aria-labelledby="site-settings-heading">
+            <h2 id="site-settings-heading">Site settings</h2>
+            <div class="form-grid">
+              <label>Site name<input data-site="siteName" maxlength="80"></label>
+              <label>Game library heading<input data-site="catalogHeading" maxlength="80"></label>
+              <label class="full-width">Homepage headline<textarea data-site="headline" rows="2" maxlength="120"></textarea></label>
+              <label class="full-width">Homepage introduction<textarea data-site="intro" rows="3" maxlength="300"></textarea></label>
+              <div class="full-width image-setting">
+                <img id="banner-preview" alt="">
+                <div>
+                  <label>Banner image URL or path<input data-site="banner" maxlength="2000"></label>
+                  <label>Upload a new banner<input type="file" id="upload-banner" accept="image/png,image/jpeg,image/webp,image/avif"></label>
+                  <label>Banner description for screen readers<input data-site="bannerAlt" maxlength="240"></label>
+                </div>
+              </div>
+              <label class="full-width">Contact heading<input data-site="contactHeading" maxlength="80"></label>
+              <label class="full-width">Contact introduction<textarea data-site="contactIntro" rows="3" maxlength="350"></textarea></label>
+              <label>Public contact email <span class="optional">(optional)</span><input type="email" data-site="contactEmail" maxlength="200" placeholder="licensing@millenniumgaming.games"></label>
+              <label>Formspree form ID or URL<input data-site="formId" maxlength="200" placeholder="Paste your Formspree endpoint"><small>Set the private delivery email in Formspree. Adding a public email is optional.</small></label>
+            </div>
+          </section>
+          <section id="game-panel" aria-labelledby="game-settings-heading" hidden>
+            <div class="game-editor-top">
+              <h2 id="game-settings-heading">Edit game</h2>
+              <div class="actions">
+                <button class="button secondary" type="button" id="move-up">Move up</button>
+                <button class="button secondary" type="button" id="move-down">Move down</button>
+                <button class="button danger" type="button" id="remove-game">Remove</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <label>Game title<input data-game="title" maxlength="90"></label>
+              <label>Category<input data-game="category" maxlength="65" placeholder="e.g. Cascade reels"></label>
+              <label class="full-width">Description<textarea data-game="description" rows="3" maxlength="360"></textarea></label>
+              <div class="full-width image-setting">
+                <img id="cover-preview" alt="">
+                <div>
+                  <label>Cover image URL or path<input data-game="image" maxlength="2000"></label>
+                  <label>Upload cover art<input type="file" id="upload-cover" accept="image/png,image/jpeg,image/webp,image/avif"></label>
+                </div>
+              </div>
+              <label class="full-width">Playable game URL or iframe code<input data-game="demoUrl" maxlength="3000" placeholder="games/my-game/index.html"><small>Use a direct game URL that allows embedding or an itch.io playable embed if available.</small></label>
+              <label class="full-width">External play link<input data-game="playUrl" maxlength="2000" placeholder="https://your-name.itch.io/your-game"><small>Opens in a new tab if you provide only an external link. Also serves as a fallback for embedded games.</small></label>
+              <label>YouTube gameplay URL<input data-game="videoUrl" maxlength="2000" placeholder="https://www.youtube.com/watch?v=…"></label>
+              <label>Game player shape<select data-game="aspect"><option>16:9</option><option>4:3</option><option>1:1</option><option>9:16</option></select></label>
+              <label class="check"><input type="checkbox" data-game="visible">Show in public library</label>
+              <label class="check"><input type="checkbox" data-game="licensing">Show licensing inquiry link</label>
+            </div>
+          </section>
+        </div>
+      </div>
+    </fieldset>
+  </main>
+  <dialog id="publish-dialog" aria-labelledby="publish-heading">
+    <div class="media-header">
+      <h2 id="publish-heading">Publish to GitHub</h2>
+      <button type="button" id="close-publish" class="button secondary">Close</button>
+    </div>
+    <p>Use the repository that hosts this site and a fine-grained GitHub token with <strong>Contents: Read and write</strong> for that repository.</p>
+    <form id="publish-form" autocomplete="off">
+      <fieldset id="publish-fields">
+        <label>Repository<input id="repo" required placeholder="username/millennium-gaming" maxlength="160" spellcheck="false" autocapitalize="off"></label>
+        <label>Pages branch<input id="branch" required value="main" maxlength="120" spellcheck="false" autocapitalize="off"></label>
+        <label>GitHub token<input id="token" type="password" required autocomplete="off" spellcheck="false" autocapitalize="off"><small>The editor uses the token for this session and sends it only to GitHub.</small></label>
+        <div class="actions">
+          <button class="button primary" type="submit">Publish to GitHub</button>
+          <button class="button secondary" type="button" id="load-remote">Load from GitHub</button>
+        </div>
+      </fieldset>
+    </form>
+    <p class="editor-status" id="publish-status" role="status"></p>
+    <a id="commit-link" target="_blank" rel="noopener noreferrer" hidden>View GitHub commit</a>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore original browser-based slot games and inquire about licensing a title from Millennium Gaming.">
+  <meta name="theme-color" content="#070d17">
+  <title>Millennium Gaming | Original Slot Games</title>
+  <link rel="icon" href="assets/brand-icon.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="shell topbar">
+      <a class="brand" href="#" aria-label="Millennium Gaming home">
+        <img src="assets/brand-icon.webp" alt="" width="38" height="38">
+        <span data-name>Millennium Gaming</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#games">Games</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <p id="preview-note" class="preview-note" hidden>Editor preview · Changes are visible only in this browser.</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <h1 id="headline">Original slots.<br><span class="accent">Built for play.</span></h1>
+          <p id="intro">Explore browser-based slots, watch gameplay, and inquire about licensing a game for your platform.</p>
+          <div class="actions">
+            <a class="button primary" href="#games">Explore games</a>
+            <a class="button secondary" href="#contact">Licensing inquiries</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img id="banner" src="assets/millennium-banner.webp" alt="Millennium Gaming logo in metallic silver and electric blue" width="1993" height="789" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="shell catalog" id="games" aria-labelledby="catalog-heading">
+      <div class="section-top">
+        <h2 id="catalog-heading">The game library</h2>
+        <p id="game-count" class="game-count"></p>
+      </div>
+      <p id="catalog-status" role="status">Loading the game library…</p>
+      <div class="game-grid" id="game-grid"></div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="shell contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-heading">License a game</h2>
+          <p id="contact-intro">Interested in bringing a Millennium Gaming title to your platform? Tell us which game you have in mind and a little about your project.</p>
+          <a id="email-link" class="email-link" hidden></a>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <div class="form-grid">
+            <label>Your name<input name="name" required autocomplete="name" maxlength="100" placeholder="Full name"></label>
+            <label>Work email<input type="email" name="email" required autocomplete="email" maxlength="200" placeholder="you@company.com"></label>
+            <label>Company <span class="optional">(optional)</span><input name="company" autocomplete="organization" maxlength="150" placeholder="Company or studio"></label>
+            <label>Game of interest<select id="inquiry-game" name="game"><option value="">General licensing inquiry</option></select></label>
+            <label class="full-width">Tell us about your project<textarea name="message" required rows="5" maxlength="3000" placeholder="Tell us how and where you’d like to use the game."></textarea></label>
+          </div>
+          <div class="honeypot" aria-hidden="true"><label>Leave this blank<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <p class="form-status" id="form-status" role="status">Loading contact settings…</p>
+          <button type="submit" id="send-inquiry" class="button primary" disabled>Send inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>© <span id="year"></span> <span data-name>Millennium Gaming</span></span>
+      <span>Game demos are for entertainment only.</span>
+    </div>
+  </footer>
+
+  <dialog id="media-dialog" aria-labelledby="media-heading">
+    <div class="media-header">
+      <h2 id="media-heading"></h2>
+      <button type="button" id="close-media" class="button secondary">Close</button>
+    </div>
+    <div id="media-stage"></div>
+    <a id="media-fallback" class="media-fallback" target="_blank" rel="noopener noreferrer">Open in a new tab</a>
+  </dialog>
+</body>
+</html>

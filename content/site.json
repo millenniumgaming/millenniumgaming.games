@@ -1,0 +1,53 @@
+{
+  "siteName": "Millennium Gaming",
+  "headline": "Original slots.\nBuilt for play.",
+  "intro": "Explore browser-based slots, watch gameplay, and inquire about licensing a game for your platform.",
+  "banner": "assets/millennium-banner.webp",
+  "bannerAlt": "Millennium Gaming logo in metallic silver and electric blue",
+  "catalogHeading": "The game library",
+  "contactHeading": "License a game",
+  "contactIntro": "Interested in bringing a Millennium Gaming title to your platform? Tell us which game you have in mind and a little about your project.",
+  "contactEmail": "",
+  "formId": "",
+  "games": [
+    {
+      "id": "jungle-slot",
+      "title": "Jungle Slot",
+      "category": "Wild multipliers",
+      "description": "Venture into the jungle for a coconut pick bonus and a round of glowing wild multipliers.",
+      "image": "assets/jungle.webp",
+      "demoUrl": "",
+      "playUrl": "",
+      "videoUrl": "",
+      "aspect": "16:9",
+      "visible": true,
+      "licensing": true
+    },
+    {
+      "id": "blue-fireball",
+      "title": "Blue Fireball",
+      "category": "Fireball collect",
+      "description": "Watch for electrified reels and blue fireballs that collect coin values during the bonus.",
+      "image": "assets/fireball.webp",
+      "demoUrl": "",
+      "playUrl": "",
+      "videoUrl": "",
+      "aspect": "16:9",
+      "visible": true,
+      "licensing": true
+    },
+    {
+      "id": "endless-candy",
+      "title": "Endless Candy",
+      "category": "Cascade reels",
+      "description": "Line up candy combinations to trigger cascades, then pick candy to reveal a free-spins award.",
+      "image": "assets/candy.webp",
+      "demoUrl": "",
+      "playUrl": "",
+      "videoUrl": "",
+      "aspect": "16:9",
+      "visible": true,
+      "licensing": true
+    }
+  ]
+}
